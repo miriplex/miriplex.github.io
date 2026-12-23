@@ -1,52 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirrored World — puzzle game | Leonid Sokolov</title>
-  <meta name="description" content="A Unity and C# game-jam prototype exploring mirror transformations, geometry and puzzle design.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="Mirrored World — puzzle game | Leonid Sokolov">
-  <meta property="og:description" content="A Unity and C# game-jam prototype exploring mirror transformations, geometry and puzzle design.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/mirrored-world.html">
-  <link rel="canonical" href="https://miriplex.github.io/mirrored-world.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-  <link rel="stylesheet" href="mirrored-world.css?v=20261028">
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="case-section legacy-project"><a class="back-link" href="index.html#projects">← All projects</a>
-        <h1>Mirrored World</h1>
-        <p><strong>Year:</strong> 2020</p>
-        <p><strong>Tech Stack:</strong> Unity, Visual Studio, C#</p>
-        <p><strong>Overview:</strong> Mirrored World is a puzzle game developed for an itch.io weekly game jam with the theme of mirrors. Players can reflect the world and enter the mirrored version to solve puzzles and overcome obstacles. The game was inspired by Portal’s physics and the visual style of Monument Valley. During the game jam, it placed second by downloads; this was a download ranking, not a judged award.</p>
-
-        <p><strong>Official Game Page:</strong> <a href="https://miriplex.itch.io/mirrored-world">itch.io</a></p>
-
-        <!-- WebGL version -->
-<h2 id="game-preview-heading">Watch the mirror mechanic</h2>
-<div class="game-preview" aria-labelledby="game-preview-heading">
-  <figure class="game-demo"><video controls loop muted playsinline preload="metadata" poster="images/mirrored-world.png" aria-label="Recorded demonstration of the mirror mechanic"><source src="images/mirrored-world-demo.mp4" type="video/mp4"><a href="images/mirrored-world-demo.mp4">Watch the recorded demo</a></video><figcaption>A short recording showing how the real and reflected geometry interact.</figcaption></figure>
-  <div class="game-compatibility"><h3>Playing the archived prototype</h3><p><strong>Compatibility may vary by device and browser.</strong> The game uses WASD and mouse controls.</p><p>This older browser build may not work correctly on every device. If you have trouble playing, you can watch the recorded demo instead.</p><a class="button" href="https://miriplex.github.io/mirrored-world-host/" target="_blank" rel="noopener">Open browser game ↗</a><p class="caption">Opens in a separate tab. A Windows download is also available on <a href="https://miriplex.itch.io/mirrored-world">itch.io</a>.</p></div>
-</div>
-
-
-
-
-
-
-        <!-- Development Journey and Challenges -->
-        <h2>Development Journey & Challenges</h2>
-        <p>The idea for Mirrored World emerged after playing Portal, which piqued my curiosity about how its portal physics worked. As I researched the topic, I came up with the concept of using similar mechanics for a mirror that could reflect reality and allow the player to step into the reflection.</p>
-
-        <p>The most challenging aspect was creating a realistic mirror effect that would pass through objects, allowing the player to interact with both the real and mirrored versions of the game world. Here’s a portion of the script responsible for handling the mirror movement and interaction with the player:</p>
-
-<div class="code-block">
-<pre><code>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mirrored World — puzzle game | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="A Unity and C# game-jam prototype exploring mirror transformations, geometry and puzzle design."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="Mirrored World — puzzle game | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="A Unity and C# game-jam prototype exploring mirror transformations, geometry and puzzle design."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/mirrored-world.html" />
+    <link rel="canonical" href="https://miriplex.github.io/mirrored-world.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <link rel="stylesheet" href="mirrored-world.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">itch.io weekly game jam · 2020</p>
+          <h1 id="title">Mirrored World<span>.</span></h1>
+          <p class="lead">
+            I built a Unity puzzle game where you can move a mirror, change the shape of a level and step
+            into its reflection.
+          </p>
+          <div class="actions">
+            <a href="#demo">Watch the demo <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <img class="illustration" src="assets/optics/gamepad.webp" width="1200" height="1000" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#demo">Demo &amp; game</a><a href="#movement">Player movement</a
+            ><a href="#rendering">Rendering</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="demo" tabindex="-1">
+            <h2 id="game-preview-heading">Moving between worlds</h2>
+            <p>
+              I made Mirrored World in C# for a game jam about mirrors. The game ranked second by downloads
+              during the jam. Portal inspired the physics, and Monument Valley influenced the visual style.
+            </p>
+            <figure class="game-demo">
+              <video
+                controls
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="images/mirrored-world.png"
+                aria-label="Recorded demonstration of the mirror mechanic"
+              >
+                <source src="images/mirrored-world-demo.mp4" type="video/mp4" />
+                <a href="images/mirrored-world-demo.mp4">Watch the recorded demo</a>
+              </video>
+              <figcaption>Moving the mirror changes which parts of the level you can reach.</figcaption>
+            </figure>
+            <p>
+              The archived game uses WASD and a mouse. Browser support varies by device. A Windows build is
+              also available on <a href="https://miriplex.itch.io/mirrored-world">itch.io</a>.
+            </p>
+            <div class="actions">
+              <a href="https://miriplex.github.io/mirrored-world-host/" target="_blank" rel="noopener"
+                >Open the browser game ↗</a
+              >
+            </div>
+          </section>
+          <section class="case-section" id="movement" tabindex="-1">
+            <h2>Stepping through the mirror</h2>
+            <p>
+              Dragging the mirror moves the line of symmetry. When the player crosses it, the script
+              calculates a matching position in the other world and turns the camera to face the new space.
+            </p>
+            <p>
+              The tricky part was keeping both spaces aligned while the mirror could move through objects. I
+              used two copies of the geometry so each side could respond to the same movement.
+            </p>
+            <details>
+              <summary>Mirror movement and collision code</summary>
+              <div class="code-block">
+                <pre><code>
 <span class="comment">// Handle mirror movement and player interaction</span>
 <span class="keyword">void</span> OnMouseDrag() {
     mousePos = Input.mousePosition;
@@ -69,21 +144,23 @@
     }
 }
 </code></pre>
-</div>
-
-<p>Another challenge was to implement the mirror physics and teleportation mechanics, which are similar to Portal physics. The player can step through the mirror and enter the mirrored world which differs slightly from the original. By moving the mirror and changing the line of symmetry the player can alter reality, deforming the geometry of physical objects.</p>
-
-        <!-- Video with Text -->
-
-        <p>The effect is achieved by having two copies of the same objects: the "real" and the "reflected." Each object has a clipping mask attached that dynamically changes based on the mirror's position, causing the "real" and "reflected" geometry to appear as if they dissolve into each other. Finally, a camera follows the mirrored objects, and its image is projected onto the "mirror."</p>
-
-
-<p>The materials use a clipping shader sourced from the web. The following excerpt creates the RenderTexture used to display the reflected camera view; the shader itself is not my original work.</p>
-
-
-
-<div class="code-block">
-<pre><code>
+              </div>
+            </details>
+          </section>
+          <section class="case-section" id="rendering" tabindex="-1">
+            <h2>Drawing the reflection</h2>
+            <p>
+              Each object has a clipping mask that changes with the mirror’s position. As one copy
+              disappears, the matching part of the other becomes visible.
+            </p>
+            <p>
+              A second camera follows the reflected objects. I used a Unity RenderTexture to display its
+              view on the mirror surface. The materials use a third-party clipping shader.
+            </p>
+            <details>
+              <summary>RenderTexture setup in C#</summary>
+              <div class="code-block">
+                <pre><code>
 <span class="comment">// Create the RenderTexture for the mirror's reflection</span>
 <span class="keyword">void</span> Start() {
     <span class="keyword">if</span> (cam.targetTexture != <span class="keyword">null</span>)
@@ -92,13 +169,27 @@
     mat.mainTexture = cam.targetTexture;
 }
 </code></pre>
-</div>
-
-
-
-        <h2>Lessons Learned</h2>
-        <p>This project deepened my understanding of portal mechanics, the mathematics behind them and puzzle design. It was an excellent opportunity to apply technical problem-solving in a creative context. The project connected geometry and programming with an experience that players could explore.</p>
-</section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="enhava.html" class="next-project">
+          <span><span>Next project</span>Enhava →</span>
+          <img loading="lazy" src="assets/optics/01.webp" width="1640" height="1312" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

@@ -1,24 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C++ line-following buggy | Leonid Sokolov</title>
-  <meta name="description" content="C++ PID controller design and tuning for a University of Manchester group project, which placed sixth of fifty by speed.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="C++ line-following buggy | Leonid Sokolov">
-  <meta property="og:description" content="C++ PID controller design and tuning for a University of Manchester group project, which placed sixth of fifty by speed.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/line-following-buggy.html">
-  <link rel="canonical" href="https://miriplex.github.io/line-following-buggy.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">University of Manchester · Group project · Second year</p><h1>Line-following buggy</h1><p class="lead">Designing and tuning the team’s C++ PID controller for a timed line-following run.</p><ul class="tags" aria-label="Technologies"><li>C++</li><li>PID control</li><li>Embedded systems</li></ul></section><section class="case-section"><h2>My contribution</h2><p>I designed and tuned the line-following controller. The work centred on balancing a fast response to changes in the line with stable steering, then checking the behaviour on the buggy.</p><p>The vehicle was a team project; my contribution highlighted here is the controller software and tuning.</p></section><section class="case-section"><h2>The result</h2><p class="result-callout"><strong>6th of 50</strong><span>The team’s placing by speed, with the run completed without line-following errors.</span></p><p>This is a compact example of applying C++ and feedback control to a physical system, where a useful result depends on both implementation and practical tuning.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C++ line-following buggy | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="C++ PID controller design and tuning for a University of Manchester group project, which placed sixth of fifty by speed."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="C++ line-following buggy | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="C++ PID controller design and tuning for a University of Manchester group project, which placed sixth of fifty by speed."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/line-following-buggy.html" />
+    <link rel="canonical" href="https://miriplex.github.io/line-following-buggy.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">University of Manchester · Second-year team project</p>
+          <h1 id="title">Line-following buggy<span>.</span></h1>
+          <p class="lead">
+            I wrote and tuned the C++ steering controller for a line-following robot. Our team finished
+            sixth out of 50 with a clean run.
+          </p>
+        </div>
+        <img
+          class="illustration"
+          src="assets/buggy.webp"
+          width="1160"
+          height="880"
+          alt="An illustrative model of a line-following buggy."
+        />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#steering">Steering</a><a href="#tuning">Tuning</a><a href="#result">Race result</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="steering" tabindex="-1">
+            <h2>Keeping the buggy on the line</h2>
+            <p>
+              On a bend, the buggy needed to correct its heading quickly. Too much correction could send it
+              across the line and force another turn in the opposite direction.
+            </p>
+            <p>
+              My part of the team project was the feedback controller. I implemented proportional, integral
+              and derivative (PID) control in C++ and tuned the response on the physical buggy.
+            </p>
+          </section>
+          <section class="case-section" id="tuning" tabindex="-1">
+            <h2>What I adjusted</h2>
+            <p>The controller uses three pieces of information to decide how hard to steer.</p>
+            <ul class="prose-list">
+              <li>
+                <strong>Proportional</strong> control responds to how far the buggy is from the line now.
+              </li>
+              <li><strong>Integral</strong> control accounts for an offset that persists over time.</li>
+              <li><strong>Derivative</strong> control responds to how quickly the error is changing.</li>
+            </ul>
+            <p>
+              I adjusted the balance between these terms and checked how the buggy handled changes in the
+              line. Speed mattered only if the steering stayed stable enough to finish the course.
+            </p>
+          </section>
+          <section class="case-section" id="result" tabindex="-1">
+            <h2>The timed run</h2>
+            <p>
+              Our buggy completed the course without a line-following error. The organisers ranked the teams
+              by speed, and ours placed <strong>6th out of 50</strong>.
+            </p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="aexam.html" class="next-project">
+          <span><span>Next project</span>A-Exam →</span>
+          <img loading="lazy" src="assets/optics/molecule.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

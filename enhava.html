@@ -1,24 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enhava — video enhancement | Leonid Sokolov</title>
-  <meta name="description" content="A browser-based video-enhancement service around SeedVR2: GPU orchestration, recovery, cost estimation and an accessible interface.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="Enhava — video enhancement | Leonid Sokolov">
-  <meta property="og:description" content="A browser-based video-enhancement service around SeedVR2: GPU orchestration, recovery, cost estimation and an accessible interface.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/enhava.html">
-  <link rel="canonical" href="https://miriplex.github.io/enhava.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Personal project · In development · June 2026–present</p><div class="project-brand enhava-brand"><img src="images/enhava/logo.png" alt="Enhava logo" width="96" height="96"></div><h1>Enhava.app</h1><p class="lead">Turning a capable video-enhancement model into a service people can use without managing GPUs or model deployment.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>SeedVR2</li><li>Vast.ai</li><li>TypeScript / React</li><li>Next.js</li></ul></section><section class="case-section"><h2>The problem I wanted to solve</h2><p>A video-upscaling model is only one part of a usable product. Someone who wants to improve footage should not have to provision a GPU, install model weights or work out how to recover a failed processing run.</p><p>I built Enhava around the pretrained SeedVR2 model to make that process accessible through a browser. The product focuses on a simple journey: upload a video, choose the quality, see a processing quote, track progress and download the result.</p><div class="actions"><a class="button enhava-button" href="https://enhava.app/">Visit Enhava.app ↗</a></div><figure><a class="image-link" href="images/enhava/website-hero.png" aria-label="Open full-size image: Enhava’s dark landing page introducing professional video upscaling"><img src="images/enhava/website-hero.png" alt="Enhava’s dark landing page introducing professional video upscaling" loading="lazy"></a><figcaption>The live Enhava website, captured in October 2026. The product offers video upscaling around SeedVR2 7B.</figcaption></figure></section><section class="case-section"><h2>A simple experience, backed by a distributed system</h2><ol class="flow" aria-label="The Enhava user journey"><li><strong>01</strong><span>Upload footage</span></li><li><strong>02</strong><span>Choose quality & review the quote</span></li><li><strong>03</strong><span>Track processing</span></li><li><strong>04</strong><span>Download the result</span></li></ol><p>My contribution is the service around the model: the Python backend, on-demand GPU orchestration, runtime and cost estimation, and the interface connecting those steps. I built the TypeScript/React frontend through agent pipelines I designed in Codex.</p><figure><a class="image-link" href="images/enhava/website-workflow.png" aria-label="Open full-size image: Enhava website illustration showing upload, quality selection, processing and download"><img src="images/enhava/website-workflow.png" alt="Enhava website illustration showing upload, quality selection, processing and download" loading="lazy"></a><figcaption>The website’s workflow illustration explains the experience without requiring the user to understand the underlying GPU infrastructure.</figcaption></figure></section><section class="case-section"><h2>Keeping a job moving when a worker fails</h2><p>Rented GPU workers can disconnect or stop responding. I designed the processing workflow to detect these problems and recover interrupted jobs, instead of treating every failure as a reason for the user to start again.</p><div class="detail-grid"><article><h3>Coordinate</h3><p>The backend provisions on-demand Vast.ai workers and routes video-processing jobs to them.</p></article><article><h3>Detect & recover</h3><p>Heartbeats track worker health. Bounded retries and saved checkpoints support recovery from interrupted processing.</p></article><article><h3>Validate & deliver</h3><p>The workflow checks outputs before making the completed footage available for download.</p></article></div></section><section class="case-section"><h2>Making GPU costs understandable</h2><p>I compared GPU configurations and built a runtime and cost estimator using measured processing rates. It accounts for output resolution and memory-aware frame batching and video chunking, helping connect a user’s quality choice to a processing quote.</p><p>I built calibration into the estimator for 12 GPU classes. Provider availability, workload and configuration affect cost and processing time, so I treat a quote as an estimate rather than a universal performance promise.</p></section><section class="case-section"><h2>Scope & what I learned</h2><p>SeedVR2 provides the pretrained video-enhancement model. My work centres on the product and the infrastructure that makes it accessible to users.</p><p>The project has made me think about reliability, cost and interface design together. A technically capable model becomes much more useful when the surrounding system makes it straightforward to run and understand.</p><p class="note">The service remains in development. Screenshots were captured from the live website in October 2026. Product information: <a href="https://enhava.app/">Enhava</a> and <a href="https://enhava.app/seedvr2">its SeedVR2 overview</a>.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enhava — video enhancement | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="A browser-based video-enhancement service around SeedVR2: GPU orchestration, recovery, cost estimation and an accessible interface."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="Enhava — video enhancement | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="A browser-based video-enhancement service around SeedVR2: GPU orchestration, recovery, cost estimation and an accessible interface."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/enhava.html" />
+    <link rel="canonical" href="https://miriplex.github.io/enhava.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Personal project · In development since June 2026</p>
+          <h1 id="title">Enhava<span>.</span></h1>
+          <p class="lead">
+            I built a video upscaling service that gives you a price estimate before processing and can
+            resume a job if a GPU disconnects.
+          </p>
+          <div class="actions">
+            <a href="https://enhava.app/">Visit Enhava <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <img class="illustration" src="assets/optics/01.webp" width="1640" height="1312" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#product">The product</a><a href="#recovery">Job recovery</a
+            ><a href="#pricing">Cost estimates</a><a href="#interface">Interface</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="product" tabindex="-1">
+            <h2>Upscaling in the browser</h2>
+            <p>
+              Upload a video, choose the output quality and review the quote. Once processing starts, you
+              can follow its progress and download the finished video.
+            </p>
+            <p>
+              The pretrained SeedVR2 7B model handles video enhancement. I built the Python service that
+              runs it on rented GPUs and the interface people use to manage their jobs.
+            </p>
+            <figure>
+              <a href="images/enhava/website-hero.png"
+                ><img
+                  src="images/enhava/website-hero.png"
+                  alt="Enhava’s video upscaling homepage"
+                  loading="lazy"
+                  width="1070"
+                  height="820"
+              /></a>
+              <figcaption>The live Enhava site in October 2026.</figcaption>
+            </figure>
+          </section>
+          <section class="case-section" id="recovery" tabindex="-1">
+            <h2>When a GPU disconnects</h2>
+            <p>
+              A rented worker can disappear halfway through a video. The important question is how much of
+              the job we can keep.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Assign the job.</strong> The backend provisions a GPU on Vast.ai and sends it the
+                processing job.
+              </li>
+              <li>
+                <strong>Watch for interruptions.</strong> Workers send regular heartbeats. A missed
+                heartbeat helps the service detect a stalled worker.
+              </li>
+              <li>
+                <strong>Recover and check the output.</strong> Saved checkpoints let the job resume. I
+                capped the number of retries and added output checks before download.
+              </li>
+            </ol>
+          </section>
+          <section class="case-section" id="pricing" tabindex="-1">
+            <h2>How I estimate the price</h2>
+            <p>
+              I measured processing rates across <strong>12 GPU classes</strong>. The estimator uses the
+              selected resolution, how many frames fit in memory at once and how the video splits into
+              chunks to predict runtime and cost.
+            </p>
+            <p>GPU availability and workload can change during a job, so the quote is an estimate.</p>
+          </section>
+          <section class="case-section" id="interface" tabindex="-1">
+            <h2>Showing the work behind a quote</h2>
+            <p>
+              I built the frontend in TypeScript, React and Next.js using Codex workflows I designed. The
+              interface connects a quality choice to a quote and shows progress while the backend manages
+              the GPU.
+            </p>
+            <figure>
+              <a href="images/enhava/website-workflow.png"
+                ><img
+                  src="images/enhava/website-workflow.png"
+                  alt="Enhava’s upload, quality selection, processing and download steps"
+                  loading="lazy"
+                  width="1265"
+                  height="712"
+              /></a>
+              <figcaption>The four steps shown on Enhava’s website.</figcaption>
+            </figure>
+            <p><a href="https://enhava.app/seedvr2">Read the SeedVR2 overview ↗</a></p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="neural-control.html" class="next-project">
+          <span><span>Next project</span>Neural control →</span>
+          <img loading="lazy" src="assets/optics/control.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

@@ -1,24 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A-Exam — chemistry revision | Leonid Sokolov</title>
-  <meta name="description" content="An archived Java Android chemistry revision app with topic-level performance tracking and over 7,500 historical Google Play downloads.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="A-Exam — chemistry revision | Leonid Sokolov">
-  <meta property="og:description" content="An archived Java Android chemistry revision app with topic-level performance tracking and over 7,500 historical Google Play downloads.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/aexam.html">
-  <link rel="canonical" href="https://miriplex.github.io/aexam.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Personal project · Archived · 2019–2020</p><h1>A-Exam</h1><p class="lead">An Android chemistry revision app that helped students practise questions and identify topics needing more work.</p><ul class="tags" aria-label="Technologies"><li>Java</li><li>Android Studio</li></ul></section><section class="case-section"><h2>A revision tool for students</h2><p>Also called “ОГЭ на 5”, the app generated chemistry quizzes from a practice book I co-authored with my chemistry teacher. Students could track test performance and identify weaker topics.</p><p class="result-callout"><strong>7,500+</strong><span>Historical Google Play downloads before the app was discontinued.</span></p><div class="masonry"><a href="images/oge-screen1.png"><img src="images/oge-screen1.png" alt="Archived A-Exam chemistry revision interface, view 1" loading="lazy"></a><a href="images/oge-screen2.png"><img src="images/oge-screen2.png" alt="Archived A-Exam chemistry revision interface, view 2" loading="lazy"></a><a href="images/oge-screen3.png"><img src="images/oge-screen3.png" alt="Archived A-Exam chemistry revision interface, view 3" loading="lazy"></a><a href="images/oge-screen4.png"><img src="images/oge-screen4.png" alt="Archived A-Exam chemistry revision interface, view 4" loading="lazy"></a><a href="images/oge-screen5.png"><img src="images/oge-screen5.png" alt="Archived A-Exam chemistry revision interface, view 5" loading="lazy"></a><a href="images/oge-screen6.png"><img src="images/oge-screen6.png" alt="Archived A-Exam chemistry revision interface, view 6" loading="lazy"></a></div><p class="caption">Archived screens of the chemistry questions and progress interface.</p></section><section class="case-section"><h2>Choosing a better tool for the problem</h2><p>I initially used Unity because I knew it from game development. For this app, the build was unnecessarily large and the experience suffered from resource use and lag.</p><p>I rewrote the app in Java using Android Studio, learning a new programming language and platform. The rewrite produced a much smaller app and a more suitable foundation for quizzes and progress views.</p><div class="video-container"><iframe src="https://www.youtube.com/embed/EF_y5xz3Zdg" title="Archived demo of the original Unity version of A-Exam" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="caption">A demo of the earlier Unity version, before the Java rewrite.</p></section><section class="case-section"><h2>Progress that helped guide revision</h2><p>I integrated a graphing library to show test results over time and highlight weaker chemistry topics. This turned the quiz history into something students could use to decide what to practise next.</p></section><section class="case-section"><h2>Project status</h2><p>I later stopped supporting the app as I moved on to other projects, and it was removed from Google Play. The download count above is a historical total, not a current active-user figure.</p><p><a href="aexam.apk" download>Download the archived Android APK</a> · Historical build; no longer maintained.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A-Exam — chemistry revision | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="An archived Java Android chemistry revision app with topic-level performance tracking and over 7,500 historical Google Play downloads."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="A-Exam — chemistry revision | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="An archived Java Android chemistry revision app with topic-level performance tracking and over 7,500 historical Google Play downloads."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/aexam.html" />
+    <link rel="canonical" href="https://miriplex.github.io/aexam.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Personal project · 2019–2020 · Archived</p>
+          <h1 id="title">A-Exam<span>.</span></h1>
+          <p class="lead">
+            I turned a chemistry workbook I co-wrote with my teacher into an Android revision app. It
+            reached over 7,500 downloads on Google Play.
+          </p>
+        </div>
+        <img class="illustration" src="assets/optics/molecule.webp" width="1200" height="1000" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#revision">Practice quizzes</a><a href="#rewrite">Java rewrite</a
+            ><a href="#archive">Archive</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="revision" tabindex="-1">
+            <h2>Choosing what to revise</h2>
+            <p>
+              A-Exam, also called “ОГЭ на 5”, generated chemistry quizzes from our practice book. After a
+              test, students could see which topics they found difficult.
+            </p>
+            <p>
+              I integrated a graphing library to show how results changed over time. Students could use
+              their quiz history to choose a topic for the next session.
+            </p>
+            <div class="screens">
+              <a href="images/oge-screen1.png"
+                ><img
+                  src="images/oge-screen1.png"
+                  alt="Archived A-Exam chemistry revision interface, view 1"
+                  loading="lazy"
+                  width="272"
+                  height="512" /></a
+              ><a href="images/oge-screen2.png"
+                ><img
+                  src="images/oge-screen2.png"
+                  alt="Archived A-Exam chemistry revision interface, view 2"
+                  loading="lazy"
+                  width="273"
+                  height="512" /></a
+              ><a href="images/oge-screen3.png"
+                ><img
+                  src="images/oge-screen3.png"
+                  alt="Archived A-Exam chemistry revision interface, view 3"
+                  loading="lazy"
+                  width="272"
+                  height="512"
+              /></a>
+            </div>
+            <details>
+              <summary>Three more app screens</summary>
+              <div class="screens">
+                <a href="images/oge-screen4.png"
+                  ><img
+                    src="images/oge-screen4.png"
+                    alt="Archived A-Exam chemistry revision interface, view 4"
+                    loading="lazy"
+                    width="273"
+                    height="512" /></a
+                ><a href="images/oge-screen5.png"
+                  ><img
+                    src="images/oge-screen5.png"
+                    alt="Archived A-Exam chemistry revision interface, view 5"
+                    loading="lazy"
+                    width="273"
+                    height="512" /></a
+                ><a href="images/oge-screen6.png"
+                  ><img
+                    src="images/oge-screen6.png"
+                    alt="Archived A-Exam chemistry revision interface, view 6"
+                    loading="lazy"
+                    width="273"
+                    height="512"
+                /></a>
+              </div>
+            </details>
+          </section>
+          <section class="case-section" id="rewrite" tabindex="-1">
+            <h2>Why I moved from Unity to Java</h2>
+            <p>
+              I started in Unity because I knew it from making games. The first build was large, used more
+              resources than the quizzes needed and felt slow on the phone.
+            </p>
+            <p>
+              I learned Java and rewrote the app in Android Studio. The new build was much smaller and gave
+              me a simpler way to build the quiz and progress screens.
+            </p>
+            <figure>
+              <div class="video-container">
+                <iframe
+                  src="https://www.youtube.com/embed/EF_y5xz3Zdg"
+                  title="Archived demo of the original Unity version of A-Exam"
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption>The original Unity version, before the Android rewrite.</figcaption>
+            </figure>
+          </section>
+          <section class="case-section" id="archive" tabindex="-1">
+            <h2>Archived Android build</h2>
+            <p>
+              I stopped maintaining the app when I moved on to other projects. Google Play no longer lists
+              it. The download figure covers the period when it was available.
+            </p>
+            <p><a href="aexam.apk" download>Download the archived APK</a></p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="mirrored-world.html" class="next-project">
+          <span><span>Next project</span>Mirrored World →</span>
+          <img loading="lazy" src="assets/optics/gamepad.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

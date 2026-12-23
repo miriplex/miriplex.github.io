@@ -1,24 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VirtuosoHub — backend and AI agents | Leonid Sokolov</title>
-  <meta name="description" content="Lesson recording agents, LiveKit AI agents, transcription-model evaluation and structured feedback for music students.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="VirtuosoHub — backend and AI agents | Leonid Sokolov">
-  <meta property="og:description" content="Lesson recording agents, LiveKit AI agents, transcription-model evaluation and structured feedback for music students.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/virtuosohub.html">
-  <link rel="canonical" href="https://miriplex.github.io/virtuosohub.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Professional work · December 2024–May 2026</p><h1>VirtuosoHub</h1><p class="lead">Lesson recording, AI-assisted feedback and backend infrastructure for a videoconferencing product for musicians.</p><ul class="tags" aria-label="Technologies"><li>Recording agents</li><li>LiveKit AI agents</li><li>Transcription evaluation</li><li>Structured outputs</li><li>K3s</li><li>Grafana</li></ul><div class="actions"><a class="button" href="https://virtuosohub.ai/">Visit VirtuosoHub.ai ↗</a></div></section><section class="case-section"><h2>From a conversation to something a student can use</h2><p>VirtuosoHub is a videoconferencing product for musicians. The lesson-assistance workflow connected agents to conference audio, collected transcripts and used that text to produce post-call summaries and lesson insights.</p><p>I worked as Project Manager with backend engineering and DevOps responsibilities. The LiveKit AI agents already existed when I was assigned to help finish and improve them.</p><ol class="flow" aria-label="Lesson assistance workflow"><li><strong>01</strong><span>Lesson audio</span></li><li><strong>02</strong><span>Transcript collection</span></li><li><strong>03</strong><span>Post-call structured insights</span></li><li><strong>04</strong><span>Strengths & practice priorities</span></li></ol></section><section class="case-section"><h2>My contribution</h2><ul class="prose-list"><li><strong>Refined transcript collection.</strong> I changed how existing LiveKit AI agents collected the text used by the downstream lesson workflow.</li><li><strong>Compared transcription models.</strong> I evaluated alternatives on a test bench for our application, then integrated the selected model into the agent.</li><li><strong>Designed useful outputs.</strong> I created prompts and a structure for lesson insights, so a dynamic interface could show what the learner had done well, where they could improve and what to practise.</li></ul><p>The feedback was based on the collected transcript, connecting the information from the lesson to an organised set of next steps for the student.</p></section><section class="case-section"><h2>Recording lessons for later playback</h2><p>I was also responsible for the recorder agent. It joined video calls, subscribed to participants’ streams and recorded them so they could be played back in the player later.</p><p>This gave students a way to revisit the lesson itself, alongside the transcript-based summaries and feedback.</p></section><section class="case-section"><h2>The supporting engineering</h2><p>I also worked on a WebRTC signalling prototype and its move to LiveKit, an AWS S3-backed sheet-music library, and deployment infrastructure. I supported three LiveKit agent nodes and two backend nodes on Hetzner using K3s, with Grafana monitoring.</p><p>That combination mattered: recordings, transcripts and insights depended on the surrounding call, data collection and backend workflow working together.</p></section><section class="case-section"><h2>What this taught me</h2><p>For an AI feature, the useful output is not simply “some generated text”. The student needed a clear record of the lesson and practical next steps. Designing the output structure alongside the transcript workflow connected the engineering decisions to that purpose.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VirtuosoHub — backend and AI agents | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="Lesson recording agents, LiveKit AI agents, transcription-model evaluation and structured feedback for music students."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="VirtuosoHub — backend and AI agents | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="Lesson recording agents, LiveKit AI agents, transcription-model evaluation and structured feedback for music students."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/virtuosohub.html" />
+    <link rel="canonical" href="https://miriplex.github.io/virtuosohub.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Project Manager · December 2024–May 2026</p>
+          <h1 id="title">VirtuosoHub<span>.</span></h1>
+          <p class="lead">
+            I built a recorder for online music lessons and improved the AI agents that turn a lesson
+            transcript into practice notes.
+          </p>
+          <div class="actions">
+            <a href="https://virtuosohub.ai/">Visit VirtuosoHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <img class="illustration" src="assets/optics/microphone.webp" width="1000" height="840" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#recording">Recording</a><a href="#feedback">Practice notes</a
+            ><a href="#infrastructure">Infrastructure</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="recording" tabindex="-1">
+            <h2>Replaying a lesson</h2>
+            <p>
+              A student might want to hear a passage again exactly as the teacher played it. My recorder
+              agent joined the video call, subscribed to the participants’ media streams and recorded them
+              for later playback in VirtuosoHub.
+            </p>
+            <p>
+              The recording preserved what happened in the lesson. A separate transcript gave us the
+              material for written feedback.
+            </p>
+          </section>
+          <section class="case-section" id="feedback" tabindex="-1">
+            <h2>From transcript to practice notes</h2>
+            <p>
+              The team already had LiveKit AI agents in place. I worked on three parts of the feedback
+              process.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Collect the transcript.</strong> I refined how agents captured text from the lesson
+                audio for the post-call summary.
+              </li>
+              <li>
+                <strong>Choose a transcription model.</strong> I compared alternatives on a test bench built
+                for the application and integrated the selected model.
+              </li>
+              <li>
+                <strong>Organise the feedback.</strong> I designed prompts and a structured response so the
+                interface could show strengths, areas for improvement and what to practise next.
+              </li>
+            </ol>
+            <p>
+              The recording and the notes answered different questions for students. They could revisit a
+              demonstration or go straight to their practice priorities.
+            </p>
+          </section>
+          <section class="case-section" id="infrastructure" tabindex="-1">
+            <h2>Keeping the calls running</h2>
+            <p>
+              Alongside project management, I worked on backend engineering and deployment. I helped move a
+              WebRTC signalling prototype to LiveKit and worked on a sheet-music library backed by Amazon
+              S3.
+            </p>
+            <p>
+              On Hetzner, I supported three LiveKit agent nodes and two backend nodes using K3s. We used
+              Grafana to monitor the deployment.
+            </p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="domido.html" class="next-project">
+          <span><span>Next project</span>DomiDO →</span>
+          <img loading="lazy" src="assets/optics/server.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

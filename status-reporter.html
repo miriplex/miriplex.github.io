@@ -1,24 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connected Status Reporter | Leonid Sokolov</title>
-  <meta name="description" content="A Python and Telegram debugging tool for Orb: status notifications, captured-data replay, map links and server-error reporting.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="Connected Status Reporter | Leonid Sokolov">
-  <meta property="og:description" content="A Python and Telegram debugging tool for Orb: status notifications, captured-data replay, map links and server-error reporting.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/status-reporter.html">
-  <link rel="canonical" href="https://miriplex.github.io/status-reporter.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Developer tooling for Orb · 2024</p><h1>Connected Status Reporter</h1><p class="lead">A Telegram-based debugging tool for inspecting status inference and replaying captured test data.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>Google Cloud Run</li><li>Firebase</li><li>Telegram API</li></ul></section><section class="case-section"><h2>Why I built it</h2><p>When Orb inferred an unexpected status, testers needed to understand what the backend had done. I built a reporter to expose those decisions in Telegram and make the relevant data easier to inspect.</p><ol class="flow" aria-label="Debugging workflow"><li><strong>01</strong><span>Backend processes data</span></li><li><strong>02</strong><span>Reporter sends a status or error</span></li><li><strong>03</strong><span>Tester inspects logs & map links</span></li><li><strong>04</strong><span>Replay inputs to investigate</span></li></ol></section><section class="case-section"><h2>What it did</h2><ul class="prose-list"><li>Sent notifications when the backend processed data and inferred a status.</li><li>Allowed testers to enable logging and rerun captured data through the algorithm.</li><li>Linked statuses to OpenStreetMap views for investigation.</li><li>Surfaced server errors and tracebacks through Telegram.</li></ul><figure><a class="image-link" href="images/bot.png" aria-label="Open full-size image: Connected Status Reporter displaying debugging information in Telegram"><img src="images/bot.png" alt="Connected Status Reporter displaying debugging information in Telegram" loading="lazy"></a><figcaption>The historical Telegram debugging interface used during Orb development.</figcaption></figure></section><section class="case-section"><h2>Scope and lessons</h2><p>A feedback-collection feature was intended to support possible future model training, but it was suspended. No completed AI-training system is claimed for this tool.</p><p>The delivered value was observability and replay: making the backend’s decisions easier to inspect and reproduce. This project sits alongside <a href="orb.html">Orb</a>, rather than representing a separate company or product.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connected Status Reporter | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="A Python and Telegram debugging tool for Orb: status notifications, captured-data replay, map links and server-error reporting."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="Connected Status Reporter | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="A Python and Telegram debugging tool for Orb: status notifications, captured-data replay, map links and server-error reporting."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/status-reporter.html" />
+    <link rel="canonical" href="https://miriplex.github.io/status-reporter.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="orb.html#debugging"><span aria-hidden="true">←</span> Orb</a>
+      <section class="project-intro" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Orb developer tool · 2024</p>
+          <h1 id="title">Connected Status Reporter<span>.</span></h1>
+          <p class="lead">
+            I built a Telegram bot to help Orb testers trace incorrect status updates and replay the inputs
+            that produced them.
+          </p>
+        </div>
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#report">Status reports</a><a href="#replay">Replay</a
+            ><a href="#scope">Project scope</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="report" tabindex="-1">
+            <h2>Tracing a status back to its inputs</h2>
+            <p>
+              When <a href="orb.html">Orb</a> inferred an unexpected activity, the short update a friend saw
+              offered few clues. Testers needed a separate view of the backend’s decision.
+            </p>
+            <p>
+              I connected the Python backend to the Telegram API using Google Cloud Run and Firebase. The
+              bot sent inferred statuses, OpenStreetMap links, server errors and tracebacks to testers.
+            </p>
+            <figure>
+              <a href="images/bot.png"
+                ><img
+                  src="images/bot.png"
+                  alt="Connected Status Reporter showing debugging information in Telegram"
+                  loading="lazy"
+                  width="1042"
+                  height="610"
+              /></a>
+              <figcaption>The Telegram interface used during Orb development.</figcaption>
+            </figure>
+          </section>
+          <section class="case-section" id="replay" tabindex="-1">
+            <h2>Reproducing an unexpected result</h2>
+            <p>
+              Testers could turn on logging, inspect the recorded inputs and run the same data through the
+              algorithm again. This let us investigate a status without repeating the original trip.
+            </p>
+            <p>Logging and replay were debugging tools. Friends saw only the status in Orb.</p>
+          </section>
+          <section class="case-section" id="scope" tabindex="-1">
+            <h2>What we shipped</h2>
+            <p>
+              The tool supported reporting and replay. We explored collecting feedback for possible future
+              model training, then suspended that feature before training a model.
+            </p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="orb.html" class="next-project">
+          <span><span>Back to</span>Orb →</span>
+          <img loading="lazy" src="assets/optics/compass.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

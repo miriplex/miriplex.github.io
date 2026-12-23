@@ -1,24 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orb — location-based social app | Leonid Sokolov</title>
-  <meta name="description" content="A past startup: Python backend, Firebase authentication, fuzzy-logic status processing and replay-based debugging tools.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="Orb — location-based social app | Leonid Sokolov">
-  <meta property="og:description" content="A past startup: Python backend, Firebase authentication, fuzzy-logic status processing and replay-based debugging tools.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/orb.html">
-  <link rel="canonical" href="https://miriplex.github.io/orb.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Past startup · Co-Founder & Backend Developer · July 2023–November 2024</p><h1>Orb</h1><p class="lead">A social app that translated location and activity into descriptive statuses rather than displaying friends’ exact coordinates.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>Google Cloud</li><li>Firebase Realtime Database</li><li>Firebase Authentication</li></ul></section><section class="case-section"><h2>The product and my role</h2><p>Orb combined location, activity and music information to produce statuses such as staying at a café or running in a green area. I built the Python backend, authentication and data-processing logic, and coordinated work across a three-person team. Other team members handled the mobile frontend.</p><p class="note">Orb is a past venture. Its historical beta is no longer accepting new testers.</p><div class="masonry"><a href="images/orb-1.jpeg"><img src="images/orb-1.jpeg" alt="Archived Orb mobile interface, view 1" loading="lazy"></a><a href="images/orb-2.jpeg"><img src="images/orb-2.jpeg" alt="Archived Orb mobile interface, view 2" loading="lazy"></a><a href="images/orb-3.jpeg"><img src="images/orb-3.jpeg" alt="Archived Orb mobile interface, view 3" loading="lazy"></a><a href="images/orb-4.jpeg"><img src="images/orb-4.jpeg" alt="Archived Orb mobile interface, view 4" loading="lazy"></a><a href="images/orb-5.jpeg"><img src="images/orb-5.jpeg" alt="Archived Orb mobile interface, view 5" loading="lazy"></a><a href="images/orb-6.jpeg"><img src="images/orb-6.jpeg" alt="Archived Orb mobile interface, view 6" loading="lazy"></a></div><p class="caption">Archived product screens. My contribution was the backend and status-processing logic, rather than the mobile UI.</p></section><section class="case-section"><h2>From coordinates to meaningful statuses</h2><p>My initial approach used a Gaussian function to represent the likelihood of being at a place. Irregular update intervals and complex building geometry made that approach difficult to use reliably.</p><p>I moved to fuzzy-logic rules combining information such as building proximity, movement and activity. This helped distinguish situations such as staying in a building from passing it. It was custom rule-based processing, rather than a trained machine-learning model.</p><figure><a class="image-link" href="images/gaussian-approach.jpeg" aria-label="Open full-size image: Visualisation of the early Gaussian approach to interpreting location"><img src="images/gaussian-approach.jpeg" alt="Visualisation of the early Gaussian approach to interpreting location" loading="lazy"></a><figcaption>An early exploration of location-based status inference, before the move to fuzzy logic.</figcaption></figure></section><section class="case-section"><h2>Backend and debugging tools</h2><p>I built JWT-protected APIs and used GCP/Firebase for the backend. To investigate the status algorithm, I also developed a Telegram reporter that could show inferred statuses, surface server errors and replay captured test data.</p><p>The user-facing app showed abstract statuses rather than exact locations. The separate debugging workflow supported test-data logging and replay; these are distinct from the information displayed to friends.</p><a href="status-reporter.html">Read about the Connected Status Reporter →</a></section><section class="case-section"><h2>What I learned</h2><p>The venture did not continue, but it gave me experience of translating ambiguous real-world signals into useful product behaviour, building backend services and coordinating a small team. The debugging tools were especially useful for making the algorithm’s behaviour inspectable.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orb — location-based social app | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="A past startup: Python backend, Firebase authentication, fuzzy-logic status processing and replay-based debugging tools."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="Orb — location-based social app | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="A past startup: Python backend, Firebase authentication, fuzzy-logic status processing and replay-based debugging tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/orb.html" />
+    <link rel="canonical" href="https://miriplex.github.io/orb.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Co-founder &amp; Backend Developer · July 2023–November 2024</p>
+          <h1 id="title">Orb<span>.</span></h1>
+          <p class="lead">
+            Orb turned location and activity signals into short updates for friends. You could share that
+            you were at a café without revealing its exact location.
+          </p>
+        </div>
+        <img class="illustration" src="assets/optics/compass.webp" width="1200" height="1000" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#product">The app</a><a href="#inference">Location logic</a
+            ><a href="#debugging">Debugging</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="product" tabindex="-1">
+            <h2>What friends could see</h2>
+            <p>
+              Orb combined location, activity and music information to describe what someone was doing.
+              Friends saw a description such as “running in a park”. Exact coordinates stayed out of the
+              social feed.
+            </p>
+            <p>
+              I coordinated our three-person team and built the Python backend, authentication and status
+              logic. My teammates built the mobile interface shown here. The beta has closed.
+            </p>
+            <div class="screens">
+              <a href="images/orb-1.jpeg"
+                ><img
+                  src="images/orb-1.jpeg"
+                  alt="Archived Orb mobile interface, view 1"
+                  loading="lazy"
+                  width="576"
+                  height="1280" /></a
+              ><a href="images/orb-2.jpeg"
+                ><img
+                  src="images/orb-2.jpeg"
+                  alt="Archived Orb mobile interface, view 2"
+                  loading="lazy"
+                  width="590"
+                  height="1280" /></a
+              ><a href="images/orb-3.jpeg"
+                ><img
+                  src="images/orb-3.jpeg"
+                  alt="Archived Orb mobile interface, view 3"
+                  loading="lazy"
+                  width="590"
+                  height="1280"
+              /></a>
+            </div>
+            <details>
+              <summary>Three more app screens</summary>
+              <div class="screens">
+                <a href="images/orb-4.jpeg"
+                  ><img
+                    src="images/orb-4.jpeg"
+                    alt="Archived Orb mobile interface, view 4"
+                    loading="lazy"
+                    width="590"
+                    height="1280" /></a
+                ><a href="images/orb-5.jpeg"
+                  ><img
+                    src="images/orb-5.jpeg"
+                    alt="Archived Orb mobile interface, view 5"
+                    loading="lazy"
+                    width="590"
+                    height="1280" /></a
+                ><a href="images/orb-6.jpeg"
+                  ><img
+                    src="images/orb-6.jpeg"
+                    alt="Archived Orb mobile interface, view 6"
+                    loading="lazy"
+                    width="590"
+                    height="1280"
+                /></a>
+              </div>
+            </details>
+          </section>
+          <section class="case-section" id="inference" tabindex="-1">
+            <h2>Visiting a café or walking past it?</h2>
+            <p>
+              Both can produce a location update close to the same building. I started with a Gaussian
+              function to estimate the likelihood of a visit from proximity.
+            </p>
+            <figure>
+              <a href="images/gaussian-approach.jpeg"
+                ><img
+                  src="images/gaussian-approach.jpeg"
+                  alt="An early visualisation of the Gaussian proximity model"
+                  loading="lazy"
+                  width="1280"
+                  height="828"
+              /></a>
+              <figcaption>My first attempt at estimating a visit from location data.</figcaption>
+            </figure>
+            <p>
+              Updates arrived at uneven intervals, and building shapes made distance alone unreliable. I
+              switched to fuzzy logic so I could combine proximity with movement and activity. That gave me
+              a way to distinguish passing a building from staying there.
+            </p>
+            <p>I wrote these rules by hand. They required no model training.</p>
+          </section>
+          <section class="case-section" id="debugging" tabindex="-1">
+            <h2>Replaying a wrong status</h2>
+            <p>
+              I built APIs protected by JSON Web Tokens on Google Cloud and used Firebase for authentication
+              and real-time data. When a status looked wrong, testers needed to see which inputs had
+              produced it.
+            </p>
+            <p>
+              I built a separate Telegram tool that showed inferred statuses, server errors and map links.
+              Testers could replay captured inputs and see how a change to the rules affected the result.
+            </p>
+            <p><a href="status-reporter.html">Explore the Connected Status Reporter →</a></p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="line-following-buggy.html" class="next-project">
+          <span><span>Next project</span>Line-following buggy →</span>
+          <img loading="lazy" src="assets/buggy.webp" width="1160" height="880" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>

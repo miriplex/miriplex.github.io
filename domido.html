@@ -1,38 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DomiDO — development workflows | Leonid Sokolov</title>
-  <meta name="description" content="Codex agent pipelines with independent review, and GitLab CI/CD for frontend and Go backend delivery to K3s.">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta property="og:title" content="DomiDO — development workflows | Leonid Sokolov">
-  <meta property="og:description" content="Codex agent pipelines with independent review, and GitLab CI/CD for frontend and Go backend delivery to K3s.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miriplex.github.io/domido.html">
-  <link rel="canonical" href="https://miriplex.github.io/domido.html">
-  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=20261027-cards">
-  <script src="navigation.js" defer></script>
-  <link rel="stylesheet" href="domido.css?v=20261028">
-</head>
-<body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header><nav aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="wordmark-symbol">LS<span aria-hidden="true">.</span></span><span class="wordmark-name">Leonid Sokolov</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">⌄</span></button><ul id="main-nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
-  <main id="main" class="case-study"><section class="project-intro"><a class="back-link" href="index.html#projects">← All projects</a><p class="eyebrow">Professional work · Part-time · May 2026–present</p><h1>Development workflows at DomiDO</h1><p class="lead">Combining detailed specifications, Codex agent workflows and CI/CD to support feature development.</p><ul class="tags" aria-label="Technologies"><li>Go</li><li>Codex agent pipelines</li><li>GitLab CI/CD</li><li>K3s / Kubernetes</li></ul></section><section class="case-section"><h2>Automating parts of development</h2><p>I designed and regularly use a multi-agent Codex pipeline at DomiDO. I contribute to detailed specifications and use the workflow to investigate gaps, refine the approach and implement features against the agreed requirements.</p><ol class="flow" aria-label="Agent development workflow"><li><strong>01</strong><span>Specification & my design input</span></li><li><strong>02</strong><span>Coordinated investigation, planning & implementation</span></li><li><strong>03</strong><span>Independent critique & review</span></li><li><strong>04</strong><span>Evidence-based judgement & revisions</span></li></ol><p>A coordinator delegates investigation, planning and implementation. Reviewers challenge the proposed approach and completed work. A separate judge assesses the findings against requirements and test evidence, helping determine what needs revision.</p><p>The process keeps my design input and review central. I do not treat an agent’s claim of completion as a substitute for checking the result.</p></section><section class="case-section delivery-section" id="application-delivery"><h2>Automating application delivery</h2>
-<p>I designed GitLab CI/CD pipelines to take frontend and Go backend changes through testing, building and deployment. Frontend changes also produce previews for review.</p>
-<figure class="delivery-diagram" aria-labelledby="delivery-caption">
-  <figcaption id="delivery-caption">Two application pipelines, one deployment workflow</figcaption>
-  <div class="delivery-builds">
-    <article class="delivery-build"><h3>Frontend</h3><p>Run tests, build the application and create a preview.</p><div class="delivery-output">Publish a container image</div></article>
-    <article class="delivery-build"><h3>Go backend</h3><p>Run tests and build the backend service.</p><div class="delivery-output">Publish a container image</div></article>
-  </div>
-  <div class="delivery-connector" aria-hidden="true"><span></span></div>
-  <div class="delivery-deploy"><h3>Infrastructure repository</h3><p>Detects newly published images and deploys the applications to the <strong>K3s cluster</strong>.</p></div>
-</figure>
-<h3 class="delivery-decision">Why I separated builds from deployment</h3>
-<p>Each application can publish its own image through an independent pipeline. Deployment configuration lives in a separate repository, so the frontend and backend build pipelines do not each have to manage how the applications run in the cluster.</p>
-</section><section class="case-section"><h2>My role</h2><p>Alongside the workflows, I work on Go backend APIs, validation rules and interfaces for product features. My contribution combines design input, workflow configuration and review of the resulting implementation.</p></section></main>
-  <footer><p>© 2026 Leonid Sokolov</p><a href="index.html#projects">All projects</a><a href="mailto:sokolov.a.leonid@gmail.com">Get in touch</a></footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DomiDO — development workflows | Leonid Sokolov</title>
+    <meta
+      name="description"
+      content="Codex agent pipelines with independent review, and GitLab CI/CD for frontend and Go backend delivery to K3s."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta property="og:title" content="DomiDO — development workflows | Leonid Sokolov" />
+    <meta
+      property="og:description"
+      content="Codex agent pipelines with independent review, and GitLab CI/CD for frontend and Go backend delivery to K3s."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miriplex.github.io/domido.html" />
+    <link rel="canonical" href="https://miriplex.github.io/domido.html" />
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <link rel="stylesheet" href="domido.css" />
+    <script src="case.js" defer></script>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="2.1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="index.html" aria-label="Leonid Sokolov, home" class="logo"
+        ><img alt="" width="46" height="33" src="assets/ls.svg"
+      /></a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Work</a><a href="background.html">About</a
+        ><a href="#contact">Contact</a>
+        <span class="profile-links">
+          <a href="https://github.com/miriplex"
+            >GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="cv" href="assets/Leonid_Sokolov_CV.pdf"
+            >CV <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </span>
+      </nav>
+    </header>
+    <main id="main" class="case-study wrap">
+      <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <section class="project-intro illustrated" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Software Developer · Part-time since May 2026</p>
+          <h1 id="title">DomiDO<span>.</span></h1>
+          <p class="lead">
+            I work on Go backend features and built the workflows that take a change from a written
+            specification to a running application.
+          </p>
+        </div>
+        <img class="illustration" src="assets/optics/server.webp" width="1200" height="1000" alt="" />
+      </section>
+      <div class="case-layout">
+        <nav class="case-nav" aria-label="On this page">
+          <button type="button" hidden aria-expanded="false" aria-controls="sections">
+            <span>On this page</span><span class="current-section"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5 8 11 14 5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </button>
+          <div id="sections">
+            <a href="#role">My role</a><a href="#development">Code review</a
+            ><a href="#application-delivery">Deployment</a>
+          </div>
+        </nav>
+        <div class="case-body">
+          <section class="case-section" id="role" tabindex="-1">
+            <h2>From a specification to a feature</h2>
+            <p>
+              I help define how a feature should work, then implement and review changes to our APIs,
+              validation rules and interfaces. Two recurring tasks were worth automating.
+            </p>
+            <p>
+              First, I wanted to check an implementation against the original requirements. Second, I wanted
+              the frontend and backend to ship independently without duplicating deployment logic.
+            </p>
+          </section>
+          <section class="case-section" id="development" tabindex="-1">
+            <h2>Checking the implementation</h2>
+            <p>I designed a Codex workflow that assigns implementation and review to separate agents.</p>
+            <ol class="steps">
+              <li>
+                <strong>Define the change.</strong> I contribute to the specification and review the
+                proposed design.
+              </li>
+              <li>
+                <strong>Plan and implement.</strong> A coordinating agent delegates investigation, planning
+                and code changes.
+              </li>
+              <li>
+                <strong>Challenge the result.</strong> Separate reviewers look for gaps in the plan and the
+                implementation.
+              </li>
+              <li>
+                <strong>Check the evidence.</strong> A judge compares the findings with the specification
+                and test results. I review the outcome and decide what needs revision.
+              </li>
+            </ol>
+          </section>
+          <section class="case-section" id="application-delivery" tabindex="-1">
+            <h2>Two builds, one deployment</h2>
+            <p>
+              I designed separate GitLab CI/CD pipelines for the web app and the Go service. Each pipeline
+              tests its changes and publishes a container image. The frontend also produces a preview for
+              review.
+            </p>
+            <figure class="delivery-diagram" aria-labelledby="delivery-caption">
+              <figcaption id="delivery-caption">How the two builds reach the K3s cluster</figcaption>
+              <div class="delivery-builds">
+                <article class="delivery-build">
+                  <h3>Frontend</h3>
+                  <p>Run tests, build the application and create a preview.</p>
+                  <div class="delivery-output">Publish a container image</div>
+                </article>
+                <article class="delivery-build">
+                  <h3>Go backend</h3>
+                  <p>Run tests and build the backend service.</p>
+                  <div class="delivery-output">Publish a container image</div>
+                </article>
+              </div>
+              <div class="delivery-connector" aria-hidden="true"><span></span></div>
+              <div class="delivery-deploy">
+                <h3>Infrastructure repository</h3>
+                <p>
+                  Detects newly published images and deploys the applications to the
+                  <strong>K3s cluster</strong>.
+                </p>
+              </div>
+            </figure>
+            <p>
+              The infrastructure repository owns the deployment settings. Either app can publish a new
+              version without having to maintain its own copy of the cluster configuration.
+            </p>
+          </section>
+        </div>
+      </div>
+      <nav class="project-turn" aria-label="More projects">
+        <a href="index.html#projects">← All projects</a>
+        <a href="orb.html" class="next-project">
+          <span><span>Next project</span>Orb →</span>
+          <img loading="lazy" src="assets/optics/compass.webp" width="1200" height="1000" alt="" />
+        </a>
+      </nav>
+    </main>
+    <footer class="wrap" id="contact">
+      <a href="mailto:sokolov.a.leonid@gmail.com"
+        >Email <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://github.com/miriplex"
+        >GitHub <svg class="icon"><use href="#out" /></svg></a
+      ><a href="https://www.linkedin.com/in/leonid-sokolov-2b7133297/"
+        >LinkedIn <svg class="icon"><use href="#out" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>
