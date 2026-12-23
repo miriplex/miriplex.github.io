@@ -10,7 +10,11 @@ The site uses static HTML and has no build step. The homepage shows all eight pr
 
 The hero stays in place for about one viewport of native scrolling while the lens assembles. Scrolling back reverses the assembly. Work and the orange arrow jump to the gallery. Further down, the buggy follows an SVG path.
 
-The 65 WebP renders in `assets/optics/` run from assembled (01) to exploded (33). Files with a b suffix are intermediate poses, so 01b falls between 01 and 02. The Enhava card reuses the numbered frames. Other cards load one-shot animated WebPs on hover or keyboard focus. On touch screens each preview plays once on entering the viewport. With reduced motion or JavaScript disabled, the page skips the extra scroll distance and displays static illustrations.
+The lens has 257 Blender poses in `assets/motion/lens.h264`. The browser loads the sequence after the page and uses WebCodecs to decode small groups around the scroll position. The canvas blends adjacent poses while scrolling and settles on a single sharp render. The high-resolution WebP images take over at either end. The original 65 WebP poses in `assets/optics/` cover loading, data saver mode and browsers without WebCodecs.
+
+When re-exporting the hero, use a 1000 × 800 H.264 Annex B stream in exploded-to-assembled order, with access unit delimiters, repeated headers, a keyframe every six frames and no B-frames or extra scene cuts. Keep the frame count, group size and codec in `lens.js` in sync with the export.
+
+The eight project previews are silent 60 fps MP4 clips. They load on hover or keyboard focus. On touch screens each plays once on entering the viewport. Offscreen clips are released. Reduced motion and disabled JavaScript both skip the extra scroll distance and display static illustrations.
 
 These Blender renders illustrate the projects. The cart animation uses a separate balancing simulation and does not represent dissertation measurements. The buggy is a stylised illustration of a line follower.
 

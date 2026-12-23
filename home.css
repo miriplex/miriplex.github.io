@@ -71,6 +71,27 @@ figure {
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
 }
+.plate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+  mask-image:
+    linear-gradient(to right, transparent, black 5% 95%, transparent),
+    linear-gradient(transparent, black 6% 94%, transparent);
+  mask-composite: intersect;
+}
+.scrubbing canvas {
+  visibility: visible;
+}
+.scrubbing .shadow {
+  visibility: hidden;
+}
+.scrubbing img {
+  opacity: 0;
+}
 .shadow {
   position: absolute;
   left: 10%;
@@ -112,6 +133,19 @@ h2 {
   place-items: center;
   background: radial-gradient(ellipse at 37% 36%, #f2f1ed, #deded8);
   border-radius: 5px;
+}
+.studio video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 100ms linear;
+}
+.studio video.ready {
+  opacity: 1;
 }
 .studio img {
   display: block;
@@ -268,7 +302,7 @@ footer {
   }
 }
 @media (max-width: 1100px) {
-  .plate img {
+  .plate :is(img, canvas) {
     transform: translate(calc(-5% * var(--closed, 0)), 0) scale(calc(1 - 0.05 * var(--closed, 0)));
   }
 }
@@ -396,7 +430,7 @@ footer {
   }
 }
 @media (max-width: 370px) {
-  .plate img {
+  .plate :is(img, canvas) {
     transform: translate(calc(-9% * var(--closed, 0)), -1%) scale(calc(1 - 0.12 * var(--closed, 0)));
   }
   .intro p {
@@ -452,6 +486,10 @@ footer {
   height: auto;
   transform: translate(-50%, -50%) rotate(var(--heading, 0rad));
   filter: drop-shadow(1px 5px 4px #271c132e);
+}
+.motion .track img {
+  left: 0;
+  top: 0;
 }
 .track:focus-visible {
   outline-offset: -3px;

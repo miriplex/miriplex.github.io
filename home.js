@@ -3,9 +3,11 @@
   const legacy = ['#experience', '#education', '#skills', '#virtuosohub']
   function followLink() {
     const hash = location.hash.toLowerCase()
-    if (legacy.includes(hash)) location.replace('background.html' + hash)
+    if (!legacy.includes(hash)) return false
+    location.replace('background.html' + hash)
+    return true
   }
-  followLink()
+  if (followLink()) return
   addEventListener('hashchange', followLink)
 
   const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -18,12 +20,25 @@
   const buggy = track.querySelector('img')
   const length = course.getTotalLength()
   const clamp = (x) => Math.max(0, Math.min(1, x))
-  // 33 original renders alternating with 32 in-between poses.
+  const plate = picture.parentElement
+  const canvas = document.createElement('canvas')
+  canvas.width = 1000
+  canvas.height = 800
+  canvas.setAttribute('aria-hidden', 'true')
+  plate.append(canvas)
+
+  // The original WebP sequence works while the finer poses are loading
+  // and in browsers without hardware or software H.264 decoding.
+  let paint
+  let stream
+  let landingBelow = ['#projects', '#main', '#about', '#contact'].includes(location.hash)
+  let unavailable = !window.VideoDecoder || navigator.connection?.saveData
   const exploded = 64
   const cache = new Map([[exploded, picture.cloneNode()]])
+  let pending = 0
   let desired = exploded
   let shown = exploded
-  let position = exploded
+  let position = 0
   let lastTick = 0
   let scheduled = false
   let start = 0
@@ -37,11 +52,43 @@
     schedule()
   }
 
+  function load() {
+    // Skip the download during an initial jump to a lower section.
+    if (scrollY > start + distance) {
+      landingBelow = false
+      return
+    }
+    if (stream || unavailable || still.matches || landingBelow) return
+    stream = new AbortController()
+    const { signal } = stream
+    function fallback() {
+      if (signal.aborted) return
+      unavailable = true
+      reset()
+      schedule()
+    }
+    import('./lens.js')
+      .then(({ loadLens }) => loadLens(canvas, schedule, fallback, signal))
+      .then((draw) => {
+        if (signal.aborted) return
+        paint = draw
+        if (!paint) fallback()
+        else schedule()
+      })
+      .catch(fallback)
+  }
+  function reset() {
+    stream?.abort()
+    stream = paint = null
+    plate.classList.remove('scrubbing')
+  }
+
   // Slow connections can display a frame on the way to the target. Never
   // let a late response pull the animation back in the other direction.
   function show(i) {
     const frame = cache.get(i)
     if (!frame?.naturalWidth || i === shown || (i - shown) * (desired - i) < 0) return
+    if (i === desired && (position === 0 || position === 1)) plate.classList.remove('scrubbing')
     shown = i
     picture.src = frame.src
     const closed = 1 - i / exploded
@@ -52,36 +99,58 @@
 
   function request(i) {
     if (i < 0 || i > exploded || cache.has(i)) return
+    // On a cold connection keep the fallback from competing with the stream.
+    if (stream && pending >= 2 && i !== 0 && i !== exploded) return
     const img = new Image()
+    pending++
     cache.set(i, img)
     img.decoding = 'async'
-    img.onload = () => show(i)
-    img.onerror = () => cache.delete(i)
+    img.onload = () => {
+      pending--
+      show(i)
+      if (!paint && !cache.has(desired)) schedule()
+    }
+    img.onerror = () => {
+      pending--
+      cache.delete(i)
+    }
     // Halfway renders use the preceding frame number with a b suffix.
     const number = String(1 + Math.floor(i / 2)).padStart(2, '0')
     img.src = 'assets/optics/' + number + (i % 2 ? 'b' : '') + '.webp'
   }
 
   function moveLens(now) {
-    const progress = still.matches ? 0 : clamp((scrollY - start) / distance)
-    const target = exploded * (1 - progress)
-    // Ease discrete wheel steps. Native scrolling and anchor jumps stay immediate.
+    const y = scrollY - start
+    const progress = still.matches || y < 1 ? 0 : y > distance - 1 ? 1 : y / distance
     const dt = Math.min(32, now - lastTick)
     lastTick = now
-    const delta = target - position
-    if (still.matches || scrollY > start + distance + innerHeight * 0.1 || Math.abs(delta) < 0.4) {
-      position = target
+    const delta = progress - position
+    // Track small movements closely, soften larger wheel steps.
+    if (still.matches || scrollY > start + distance + innerHeight * 0.1 || Math.abs(delta) < 0.0002) {
+      position = progress
     } else {
-      position += Math.sign(delta) * Math.min(Math.abs(delta) * (1 - Math.exp(-dt / 42)), dt * 0.2)
+      const lag = Math.abs(delta) > 0.04 ? 36 : 16
+      position += Math.sign(delta) * Math.min(Math.abs(delta) * (1 - Math.exp(-dt / lag)), dt / 285)
       schedule()
     }
-    const next = Math.round(position)
+    if (still.matches && stream) reset()
+    else if (document.readyState === 'complete') load()
+    if (paint) {
+      const rendered = paint(position, position === progress)
+      if (rendered !== undefined) {
+        canvas.style.setProperty('--closed', rendered)
+        plate.classList.add('scrubbing')
+      }
+      if (position > 0 && position < 1) return
+    }
+    const next = Math.round(exploded * (1 - position))
     const direction = Math.sign(next - desired)
     desired = next
     request(desired)
     show(desired)
-    if (direction && !still.matches && !navigator.connection?.saveData) {
-      for (let n = 1; n <= 6; n++) request(desired + n * direction)
+    if (shown === desired) plate.classList.remove('scrubbing')
+    if (direction && !still.matches && !navigator.connection?.saveData && !stream) {
+      for (let n = 1; n <= 4; n++) request(desired + n * direction)
     }
   }
 
@@ -98,16 +167,17 @@
     // Convert the path tangent from SVG coordinates into screen pixels.
     const dx = ((ahead.x - point.x) * bounds.width) / 1200
     const dy = ((ahead.y - point.y) * bounds.height) / 150
-    buggy.style.left = point.x / 12 + '%'
-    buggy.style.top = point.y / 1.5 + '%'
-    buggy.style.setProperty('--heading', Math.atan2(dy, dx) + 'rad')
+    const x = (point.x * bounds.width) / 1200
+    const y = (point.y * bounds.height) / 150
+    const heading = Math.atan2(dy, dx)
+    buggy.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${heading}rad)`
   }
 
   function update(now) {
     scheduled = false
-    const bounds = track.getBoundingClientRect()
-    const pageEnd = document.documentElement.scrollHeight - innerHeight
-    drive(bounds, pageEnd)
+    if (scrollY > start + distance || still.matches) {
+      drive(track.getBoundingClientRect(), document.documentElement.scrollHeight - innerHeight)
+    }
     moveLens(now)
   }
   function schedule() {
@@ -116,49 +186,52 @@
       requestAnimationFrame(update)
     }
   }
+  addEventListener('hashchange', () => {
+    landingBelow = false
+  })
   addEventListener('scroll', schedule, { passive: true })
   addEventListener('resize', measure)
   addEventListener('pageshow', measure)
+  addEventListener('pagehide', reset)
   still.addEventListener('change', measure)
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage)
 
+  const active = new Map()
   // Each preview plays once. The whole card remains a normal project link.
   function preview(card) {
     const image = card.querySelector('[data-motion]')
     if (image.dataset.playing || still.matches || navigator.connection?.saveData) return
-    const poster = image.src
+    // Keep the sharp poster under the clip until the first frame is ready.
+    const clip = document.createElement('video')
+    clip.setAttribute('aria-hidden', 'true')
+    clip.playsInline = true
+    clip.muted = true
+    clip.disablePictureInPicture = true
     image.dataset.playing = 'true'
-    let timer
-    let raf
+    image.after(clip)
+
+    const studio = image.parentElement
+    active.set(studio, finish)
     function finish() {
-      clearTimeout(timer)
-      cancelAnimationFrame(raf)
+      if (!clip.isConnected) return
+      active.delete(studio)
       still.removeEventListener('change', finish)
-      image.onload = image.onerror = null
-      image.src = poster
+      clip.onplaying = clip.onended = clip.onerror = null
+      clip.pause()
+      clip.remove()
+      clip.removeAttribute('src')
+      clip.load()
       delete image.dataset.playing
     }
     still.addEventListener('change', finish)
-    if (image.dataset.motion === 'lens') {
-      // Reuse the hero frames instead of downloading another movie.
-      const start = performance.now()
-      for (let n = 0; n <= exploded; n += 2) request(n)
-      function animate(now) {
-        const elapsed = now - start
-        if (elapsed >= 2100) return finish()
-        const n = 2 * Math.min(exploded / 2, Math.round(Math.min(elapsed, 2100 - elapsed) / 28))
-        const frame = cache.get(n)
-        if (frame?.naturalWidth && image.src !== frame.src) image.src = frame.src
-        raf = requestAnimationFrame(animate)
-      }
-      raf = requestAnimationFrame(animate)
-    } else {
-      image.onload = () => {
-        timer = setTimeout(finish, 3000)
-      }
-      image.onerror = finish
-      image.src = image.dataset.motion
+    clip.onplaying = () => clip.classList.add('ready')
+    clip.onended = () => {
+      clip.classList.remove('ready')
+      setTimeout(finish, 120)
     }
+    clip.onerror = finish
+    clip.src = image.dataset.motion
+    clip.play().catch(finish)
   }
 
   const cards = document.querySelectorAll('.project')
@@ -172,20 +245,26 @@
       if (card.matches(':focus-visible')) preview(card)
     })
   })
-  // On touch screens the animation runs as each model comes into view.
-  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+  // Release offscreen clips. On touch, start each preview once as it enters.
+  if ('IntersectionObserver' in window) {
+    const touch = matchMedia('(hover: none)').matches
+    const seen = new WeakSet()
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.intersectionRatio < 0.55) continue
-          observer.unobserve(entry.target)
-          preview(entry.target.closest('.project'))
+          const studio = entry.target
+          if (!entry.isIntersecting) active.get(studio)?.()
+          if (!touch || entry.intersectionRatio < 0.55 || seen.has(studio) || still.matches) continue
+          seen.add(studio)
+          preview(studio.closest('.project'))
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.55 },
+      { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.55] },
     )
     cards.forEach((card) => observer.observe(card.querySelector('.studio')))
   }
+
+  addEventListener('pagehide', () => active.forEach((finish) => finish()))
 
   document.documentElement.classList.add('motion')
   document.fonts.ready.then(measure)
